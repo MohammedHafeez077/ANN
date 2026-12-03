@@ -38,6 +38,10 @@ if model is None:
     st.error("Trained model not found. Run: python train.py")
     st.stop()
 
+if not METRICS_PATH.exists():
+    st.error("Model metrics missing. Run: python train.py")
+    st.stop()
+
 with open(METRICS_PATH) as f:
     metrics = json.load(f)
 
